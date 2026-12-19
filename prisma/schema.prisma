@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Group {
+  id                 String        @id @default(cuid())
+  inviteCode         String        @unique
+  title              String
+  status             String        @default("OPEN")
+  ownerParticipantId String?       @unique
+  eventDate          String?
+  budget             Decimal?      @db.Decimal(12, 2)
+  currency           String        @default("ARS")
+  rules              String        @default("")
+  createdAt          DateTime      @default(now())
+  participants       Participant[] @relation("Membership")
+  owner              Participant?  @relation("Ownership", fields: [ownerParticipantId], references: [id], onDelete: SetNull)
+  assignments        Assignment[]
+}
+
+model Participant {
+  id               String      @id @default(cuid())
+  groupId          String
+  name             String
+  avatarKey        String
+  recoveryCodeHash String      @unique
+  createdAt        DateTime    @default(now())
+  group            Group       @relation("Membership", fields: [groupId], references: [id], onDelete: Cascade)
+  ownedGroup       Group?      @relation("Ownership")
+  wishes           Wish[]
+  sessions         Session[]
+  giving           Assignment? @relation("Giver")
+  receiving        Assignment? @relation("Receiver")
+
+  @@unique([groupId, id])
+  @@index([groupId])
+}
+
+model Wish {
+  id               String      @id @default(cuid())
+  participantId    String
+  title            String
+  url              String?
+  notes            String      @default("")
+  approximatePrice Decimal?    @db.Decimal(12, 2)
+  currency         String      @default("ARS")
+  priority         Int         @default(0)
+  createdAt        DateTime    @default(now())
+  participant      Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@index([participantId])
+}
+
+model Assignment {
+  id                    String      @id @default(cuid())
+  groupId               String
+  giverParticipantId    String      @unique
+  receiverParticipantId String      @unique
+  createdAt             DateTime    @default(now())
+  group                 Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  giver                 Participant @relation("Giver", fields: [groupId, giverParticipantId], references: [groupId, id], onDelete: Cascade)
+  receiver              Participant @relation("Receiver", fields: [groupId, receiverParticipantId], references: [groupId, id], onDelete: Cascade)
+
+  @@unique([groupId, giverParticipantId])
+  @@unique([groupId, receiverParticipantId])
+}
+
+model Session {
+  tokenHash     String      @id
+  participantId String
+  expiresAt     DateTime
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@index([participantId])
+  @@index([expiresAt])
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
