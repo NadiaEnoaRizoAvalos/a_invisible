@@ -1,5 +1,4 @@
 "use client";
-import { CurrencySelect } from "./ui";
 export type GroupSettings = {
   title: string;
   eventDate: string;
@@ -62,10 +61,6 @@ export function GroupFields({
             placeholder="A elección"
           />
         </label>
-        <CurrencySelect
-          value={value.currency}
-          onChange={(v) => set("currency", v)}
-        />
       </div>
       <label>
         Las reglas del juego <span className="optional">opcional</span>

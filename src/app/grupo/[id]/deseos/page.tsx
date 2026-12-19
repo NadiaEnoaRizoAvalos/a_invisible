@@ -9,13 +9,7 @@ import {
 import { useGroup, type Wish } from "@/components/group-context";
 import { Avatar } from "@/components/avatar";
 import { Icon } from "@/components/icons";
-import {
-  api,
-  Confirm,
-  CurrencySelect,
-  ErrorMessage,
-  Loading,
-} from "@/components/ui";
+import { api, Confirm, ErrorMessage, Loading } from "@/components/ui";
 import { WishCard } from "@/components/wish-card";
 type Draft = {
   title: string;
@@ -214,24 +208,18 @@ export default function WishesPage() {
                   placeholder="Color, talle, gustos… lo que ayude."
                 />
               </label>
-              <div className="form-row">
-                <label>
-                  Precio aproximado
-                  <input
-                    type="number"
-                    min="0"
-                    max="9999999999"
-                    step="0.01"
-                    value={draft.approximatePrice}
-                    onChange={(e) => set("approximatePrice", e.target.value)}
-                    placeholder="Opcional"
-                  />
-                </label>
-                <CurrencySelect
-                  value={draft.currency}
-                  onChange={(v) => set("currency", v)}
+              <label>
+                Precio aproximado
+                <input
+                  type="number"
+                  min="0"
+                  max="9999999999"
+                  step="0.01"
+                  value={draft.approximatePrice}
+                  onChange={(e) => set("approximatePrice", e.target.value)}
+                  placeholder="Opcional"
                 />
-              </div>
+              </label>
               <label>
                 ¿Cuánto te gusta?
                 <select

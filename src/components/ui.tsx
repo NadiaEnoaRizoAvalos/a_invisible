@@ -191,25 +191,6 @@ export function Money({
     </>
   );
 }
-export const currencies = ["ARS", "USD", "EUR", "UYU", "CLP", "BRL", "MXN"];
-export function CurrencySelect({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-}) {
-  return (
-    <label>
-      Moneda
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {currencies.map((c) => (
-          <option key={c}>{c}</option>
-        ))}
-      </select>
-    </label>
-  );
-}
 export function DateLabel({ value }: { value: string | null }) {
   return (
     <>
