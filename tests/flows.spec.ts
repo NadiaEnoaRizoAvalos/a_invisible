@@ -54,13 +54,24 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  for (const width of [1440, 390, 320]) {
-    await page.setViewportSize({ width, height: 1000 });
+  for (const { width, height } of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+    { width: 320, height: 640 },
+  ]) {
+    await page.setViewportSize({ width, height });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "El regalo perfecto",
-    );
-    await expect(page.locator(".sticker img").first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Amigo invisible" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Crear grupo", exact: true }),
+    ).toHaveAttribute("href", "/crear");
+    await expect(
+      page.getByRole("link", { name: "Tengo una invitación" }),
+    ).toHaveAttribute("href", "/unirse");
+    await expect(page.locator("main a")).toHaveCount(2);
+    await expect(page.locator("main img")).toHaveCount(16);
     await noOverflow(page);
     await page
       .locator("img")
@@ -71,12 +82,56 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
           ),
         ),
       );
+    expect(
+      await page
+        .locator("main img")
+        .evaluateAll((images) =>
+          images.every(
+            (img) =>
+              (img as HTMLImageElement).complete &&
+              (img as HTMLImageElement).naturalWidth > 0,
+          ),
+        ),
+    ).toBe(true);
+    const links = page.locator("main a");
+    for (const animal of ["conejo-frutilla", "pollito-limon", "oso-durazno"]) {
+      const art = await page
+        .locator(`main img[src*="${animal}"]`)
+        .boundingBox();
+      expect(art).not.toBeNull();
+      for (const link of await links.all()) {
+        const button = await link.boundingBox();
+        expect(button).not.toBeNull();
+        expect(
+          art!.x + art!.width <= button!.x ||
+            art!.x >= button!.x + button!.width ||
+            art!.y + art!.height <= button!.y ||
+            art!.y >= button!.y + button!.height,
+          `${animal} no debe superponerse con las acciones en ${width}px`,
+        ).toBe(true);
+      }
+    }
     await page.screenshot({
       path: `.local/screenshots/inicio-${width}.png`,
       fullPage: true,
       caret: "initial",
     });
-    await page.goto("/crear");
+    if (width === 320) {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(
+        await page
+          .locator("main img")
+          .evaluateAll((images) =>
+            images.every(
+              (image) => getComputedStyle(image).animationName === "none",
+            ),
+          ),
+      ).toBe(true);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+    }
+    await page.getByRole("link", { name: "Crear grupo", exact: true }).click();
+    await expect(page).toHaveURL(/\/crear$/);
+    await expect(page.locator(".site-header")).toBeVisible();
     await expect(page.getByLabel("Nombre del grupo")).toBeVisible();
     await noOverflow(page);
     await page.screenshot({
@@ -84,7 +139,10 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
       fullPage: true,
       caret: "initial",
     });
-    await page.goto("/unirse");
+    await page.goto("/");
+    await page.getByRole("link", { name: "Tengo una invitación" }).click();
+    await expect(page).toHaveURL(/\/unirse$/);
+    await expect(page.locator(".site-header")).toBeVisible();
     await expect(page.getByLabel("Enlace o código del grupo")).toBeVisible();
     await noOverflow(page);
   }
