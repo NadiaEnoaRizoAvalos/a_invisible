@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "./avatar";
 import { Icon } from "./icons";
 import { avatars } from "@/lib/avatars";
+import Image from "next/image";
 
 export async function api<T>(
   path: string,
@@ -34,8 +35,7 @@ export function AvatarPicker({
 }) {
   return (
     <fieldset className="avatar-field">
-      <legend>Elegí tu compañero frutal</legend>
-      <p className="field-help">Tu avatar para este intercambio.</p>
+      <legend>Elegí tu avatar</legend>
       <div className="avatar-picker">
         {avatars.map((a) => (
           <label
@@ -44,6 +44,7 @@ export function AvatarPicker({
           >
             <input
               type="radio"
+              aria-label={a.name}
               name="avatarKey"
               value={a.key}
               checked={value === a.key}
@@ -150,7 +151,6 @@ export function Confirm({
       }}
       aria-labelledby="confirm-title"
     >
-      <span className="eyebrow">UN MOMENTITO</span>
       <h2 id="confirm-title">{title}</h2>
       <div>{children}</div>
       <div className="button-row">
@@ -171,8 +171,14 @@ export function Confirm({
 export function Loading() {
   return (
     <div className="loading" role="status">
-      <span className="loading-flower">✳</span>
-      <p>Preparando la sorpresa…</p>
+      <Image
+        className="loading-flower"
+        src="/images/hero/flores.png"
+        alt=""
+        width={58}
+        height={55}
+      />
+      <p>Cargando…</p>
     </div>
   );
 }

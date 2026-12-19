@@ -1,6 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { Avatar } from "@/components/avatar";
+import { InteriorArt } from "@/components/interior-art";
 import { Icon } from "@/components/icons";
 import { api, AvatarPicker, ErrorMessage } from "@/components/ui";
 import {
@@ -41,36 +41,19 @@ export function CreateForm() {
   return (
     <div className="form-layout">
       <aside className="form-aside">
-        <span className="eyebrow">EL PRIMER PASO</span>
-        <h1>
-          Tu gente.
-          <br />
-          Tus reglas.
-          <br />
-          <span className="pink-mark">Su sorpresa.</span>
-        </h1>
-        <p>
-          Armá un espacio para compartir, imaginar regalos y guardar un lindo
-          secreto.
-        </p>
-        <div className="aside-avatar pink">
-          <Avatar avatarKey={avatarKey} size={230} />
-          <span>todo empieza con vos ✳</span>
-        </div>
+        <InteriorArt kind="crear" />
         <p className="privacy-note">
           <Icon name="lock" size={18} /> Sin cuenta ni correo. Tu acceso es
           privado.
         </p>
       </aside>
       <form className="form-card" onSubmit={submit}>
+        <h1>Crear grupo</h1>
         <div className="form-section">
-          <span className="section-index">01 / EL INTERCAMBIO</span>
-          <h2>Contanos la idea</h2>
           <GroupFields value={settings} onChange={setSettings} />
         </div>
         <div className="form-section">
-          <span className="section-index">02 / VOS TAMBIÉN JUGÁS</span>
-          <h2>Presentate al grupo</h2>
+          <h2>Organizador</h2>
           <label>
             Tu nombre o apodo
             <input

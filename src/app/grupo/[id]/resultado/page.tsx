@@ -6,6 +6,8 @@ import { Avatar } from "@/components/avatar";
 import { Icon } from "@/components/icons";
 import { api, ErrorMessage } from "@/components/ui";
 import { WishCard } from "@/components/wish-card";
+import Image from "next/image";
+import { InteriorArt } from "@/components/interior-art";
 export default function ResultPage() {
   const { group } = useGroup();
   const [recipient, setRecipient] = useState<Person & { wishes: Wish[] }>();
@@ -25,9 +27,8 @@ export default function ResultPage() {
   if (group.status !== "DRAWN")
     return (
       <div className="result-wait">
-        <Avatar avatarKey="limon-perrito" size={200} />
-        <span className="eyebrow">LO BUENO SE HACE ESPERAR</span>
-        <h2>La sorpresa está en camino.</h2>
+        <InteriorArt kind="revelacion" className="auxiliary-art" />
+        <h2>Sorteo pendiente</h2>
         <p>
           Cuando la persona organizadora haga el sorteo, vas a poder descubrir
           tu destinatario acá.
@@ -41,50 +42,51 @@ export default function ResultPage() {
     <div className="result-page">
       {!recipient ? (
         <section className="reveal-section">
-          <span className="eyebrow">UN SECRETO SOLO PARA VOS</span>
-          <h2>
-            Hay alguien a quien
-            <br />
-            <span className="pink-mark">hacer sonreír.</span>
-          </h2>
-          <p>
-            Buscá un rinconcito sin miradas curiosas.
-            <br />
-            Tu amigo invisible está a un clic de distancia.
-          </p>
-          <button
-            className="envelope"
-            onClick={reveal}
-            disabled={pending}
-            aria-label="Revelar mi destinatario"
-          >
-            <span className="envelope-flap" />
-            <span className="envelope-stamp">
-              <Icon name="heart" size={31} />
-            </span>
-            <span className="envelope-label">para: {group.me.name}</span>
-            <span className="envelope-cta">
-              {pending ? "Abriendo…" : "Abrir mi sorpresa"}{" "}
-              <Icon name="arrow" size={19} />
-            </span>
-          </button>
-          <ErrorMessage message={error} />
-          <p className="privacy-note">
-            <Icon name="lock" size={17} /> Este sobre contiene únicamente tu
-            resultado.
-          </p>
+          <InteriorArt kind="revelacion" className="result-illustration" />
+          <div className="reveal-panel">
+            <h2>Tu amigo invisible</h2>
+            <button
+              className={`envelope${pending ? " is-opening" : ""}`}
+              onClick={reveal}
+              disabled={pending}
+              aria-label="Revelar mi destinatario"
+            >
+              <Image
+                className="envelope-art"
+                src="/images/hero/sobre-corazon.png"
+                alt=""
+                width={320}
+                height={252}
+                sizes="(max-width: 768px) 180px, 240px"
+                loading="eager"
+              />
+              <span className="envelope-label">para: {group.me.name}</span>
+              <span className="envelope-cta">
+                {pending ? "Abriendo…" : "Ver a quién me tocó"}{" "}
+                <Icon name="arrow" size={19} />
+              </span>
+            </button>
+            <ErrorMessage message={error} />
+            <p className="privacy-note">
+              <Icon name="lock" size={17} /> Este sobre contiene únicamente tu
+              resultado.
+            </p>
+          </div>
         </section>
       ) : (
         <section className="revealed-result">
           <div className="recipient-hero">
             <span className="eyebrow">TE TOCÓ…</span>
             <div className="recipient-avatar">
-              <span>✳</span>
+              <Image
+                src="/images/hero/flores.png"
+                alt=""
+                width={55}
+                height={52}
+              />
               <Avatar avatarKey={recipient.avatarKey} size={230} />
-              <span>✧</span>
             </div>
             <h2>{recipient.name}</h2>
-            <p>Ahora te toca a vos preparar una linda sorpresa.</p>
             <div className="badge pink">
               <Icon name="lock" size={15} /> Guardá el secreto. No compartas tu
               resultado.
@@ -99,7 +101,6 @@ export default function ResultPage() {
           <div className="recipient-wishes">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">UNAS PISTAS CON CARIÑO</span>
                 <h3>Los deseos de {recipient.name}</h3>
               </div>
               <Icon name="gift" size={33} />

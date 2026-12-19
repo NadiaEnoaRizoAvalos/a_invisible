@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Avatar } from "@/components/avatar";
+import { InteriorArt } from "@/components/interior-art";
 import { Icon } from "@/components/icons";
 import {
   api,
@@ -99,23 +99,10 @@ export function JoinForm() {
   return (
     <div className="form-layout">
       <aside className="form-aside">
-        <span className="eyebrow">HAY UN LUGAR PARA VOS</span>
-        <h1>
-          Una invitación.
-          <br />
-          <span className="pink-mark">Mil ideas.</span>
-        </h1>
-        <p>Alguien está armando una sorpresa y quiere compartirla con vos.</p>
-        <div className="aside-avatar lime">
-          <Avatar avatarKey="pera-gatito" size={230} />
-          <span>cuantos más, más sonrisas ✳</span>
-        </div>
+        <InteriorArt kind={recovering ? "recuperar" : "invitacion"} />
       </aside>
       <div className="form-card">
-        <span className="section-index">
-          {recovering ? "VOLVÉ A TU INTERCAMBIO" : "SUMATE AL INTERCAMBIO"}
-        </span>
-        <h2>{recovering ? "Recuperar mi acceso" : "¿Tenés una invitación?"}</h2>
+        <h1>{recovering ? "Recuperar mi acceso" : "Unirme a un grupo"}</h1>
         {!preview ? (
           <form onSubmit={lookup}>
             <label>

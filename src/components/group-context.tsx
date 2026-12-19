@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { api, Loading } from "./ui";
-import { Icon } from "./icons";
+import { InteriorArt } from "./interior-art";
 export type Person = { id: string; name: string; avatarKey: string };
 export type GroupData = {
   id: string;
@@ -82,12 +82,8 @@ export function GroupProvider({
   if (error)
     return (
       <main id="contenido" className="wrap access-error">
-        <Icon name="lock" size={46} />
-        <h1>
-          Tu intercambio
-          <br />
-          es privado.
-        </h1>
+        <InteriorArt kind="recuperar" className="auxiliary-art" />
+        <h1>Acceso al grupo</h1>
         <p role="alert">{error}</p>
         <div className="button-row">
           <Link href="/unirse?recuperar=1" className="button dark">

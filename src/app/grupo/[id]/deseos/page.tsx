@@ -7,7 +7,7 @@ import {
   type FormEvent,
 } from "react";
 import { useGroup, type Wish } from "@/components/group-context";
-import { Avatar } from "@/components/avatar";
+import { InteriorHeading } from "@/components/interior-art";
 import { Icon } from "@/components/icons";
 import { api, Confirm, ErrorMessage, Loading } from "@/components/ui";
 import { WishCard } from "@/components/wish-card";
@@ -105,17 +105,11 @@ export default function WishesPage() {
   }
   return (
     <>
-      <div className="page-intro">
-        <div>
-          <span className="eyebrow">PISTAS PARA QUIEN TE REGALA</span>
-          <h2>Tu lista de pequeños deseos.</h2>
-          <p>
-            Un libro, un antojo, algo que viste por ahí. Dale una ayudita a la
-            sorpresa.
-          </p>
-        </div>
-        <Avatar avatarKey={group.me.avatarKey} size={115} />
-      </div>
+      <InteriorHeading
+        title="Mis deseos"
+        description="Ideas para ayudar a quien te regala."
+        art="deseos"
+      />
       <div className="wishes-layout">
         <section>
           <ErrorMessage message={error} />
@@ -150,12 +144,8 @@ export default function WishesPage() {
             </div>
           ) : (
             <div className="empty-state">
-              <Icon name="gift" size={48} />
-              <h3>Los buenos regalos empiezan con una idea.</h3>
-              <p>
-                Tu lista todavía está en blanco. Agregá algo que te saque una
-                sonrisa.
-              </p>
+              <h3>Todavía no agregaste ideas</h3>
+              <p>Podés guardar un nombre, enlace o nota.</p>
             </div>
           )}
           {!adding && (
@@ -174,9 +164,7 @@ export default function WishesPage() {
           )}
           {adding && (
             <form className="form-card wish-form" onSubmit={save}>
-              <h3>
-                {editingId ? "Afinemos esa idea" : "¿Qué te gustaría recibir?"}
-              </h3>
+              <h3>{editingId ? "Editar idea" : "Agregar idea"}</h3>
               <label>
                 Nombre de la idea
                 <input
@@ -252,12 +240,8 @@ export default function WishesPage() {
           )}
         </section>
         <aside className="wish-tips lavender">
-          <Icon name="star" size={34} />
-          <h3>La inspiración está por ahí.</h3>
-          <p>
-            Buscá lo que te gusta y pegá el enlace en tu lista. No hace falta
-            que sea un producto: también valen las experiencias.
-          </p>
+          <h3>Buscar ideas</h3>
+          <p>Encontrá algo que te guste y pegá el enlace en tu lista.</p>
           <a
             href="https://www.pinterest.com/"
             target="_blank"

@@ -1,6 +1,6 @@
 "use client";
 import { Money } from "./ui";
-import { Icon } from "./icons";
+import Image from "next/image";
 import type { Wish } from "./group-context";
 export function WishCard({
   wish,
@@ -14,7 +14,12 @@ export function WishCard({
   return (
     <article className="wish-card">
       <div className="wish-card-icon">
-        <Icon name="gift" size={24} />
+        <Image
+          src="/images/hero/regalo-lila.png"
+          alt=""
+          width={45}
+          height={51}
+        />
       </div>
       <div className="wish-card-body">
         <div className="wish-card-title">

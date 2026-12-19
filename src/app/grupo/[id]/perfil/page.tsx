@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useGroup } from "@/components/group-context";
 import { Avatar } from "@/components/avatar";
+import { InteriorArt } from "@/components/interior-art";
 import { api, AvatarPicker, Confirm, ErrorMessage } from "@/components/ui";
 export default function ProfilePage() {
   const { group, refresh } = useGroup();
@@ -45,12 +46,14 @@ export default function ProfilePage() {
   return (
     <div className="profile-layout">
       <div className="profile-intro">
-        <Avatar avatarKey={avatarKey} size={210} />
-        <span className="eyebrow">ASÍ TE VE TU GENTE</span>
-        <h2>Tu toque personal.</h2>
+        <InteriorArt kind="deseos" />
+        <div className="profile-preview">
+          <Avatar avatarKey={avatarKey} size={86} />
+          <span>Tu avatar</span>
+        </div>
         <p>
-          Podés cambiar tu nombre y avatar cuando quieras. Tu lugar en el
-          intercambio sigue siendo el mismo.
+          Podés cambiar tu nombre y avatar. Tu lugar en el intercambio sigue
+          siendo el mismo.
         </p>
       </div>
       <form className="form-card" onSubmit={save}>

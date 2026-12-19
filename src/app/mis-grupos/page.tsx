@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api, DateLabel, ErrorMessage, Loading } from "@/components/ui";
 import { Avatar } from "@/components/avatar";
 import { Icon } from "@/components/icons";
+import { InteriorArt } from "@/components/interior-art";
 type Membership = {
   id: string;
   name: string;
@@ -35,13 +36,13 @@ export default function MyGroups() {
     <main id="contenido" className="wrap my-groups">
       <div className="page-intro">
         <div>
-          <span className="eyebrow">TU GENTE, TUS SORPRESAS</span>
-          <h1>Mis grupos.</h1>
+          <h1>Mis grupos</h1>
           <p>Los intercambios a los que ingresaste en este navegador.</p>
         </div>
         <Link className="button dark" href="/crear">
           Crear grupo <Icon name="plus" size={18} />
         </Link>
+        <InteriorArt kind="grupos" className="heading-art" />
       </div>
       <ErrorMessage message={error} />
       {!memberships && !error ? (
@@ -74,8 +75,7 @@ export default function MyGroups() {
       ) : (
         !error && (
           <div className="empty-state">
-            <Avatar avatarKey="durazno-perrito" size={180} />
-            <h2>Tu próxima sorpresa empieza acá.</h2>
+            <h2>Todavía no tenés grupos</h2>
             <p>Creá un grupo o sumate con el enlace que te compartieron.</p>
             <Link className="button dark" href="/unirse">
               Tengo una invitación <Icon name="arrow" />

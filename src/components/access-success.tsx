@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { CopyText } from "./ui";
 import { Icon } from "./icons";
+import { InteriorArt } from "./interior-art";
 export type AccessResult = {
   groupId: string;
   inviteCode?: string;
@@ -10,15 +11,8 @@ export type AccessResult = {
 export function AccessSuccess({ result }: { result: AccessResult }) {
   return (
     <section className="success-card">
-      <span className="round-icon lime">
-        <Icon name="check" size={30} />
-      </span>
-      <span className="eyebrow">YA SOS PARTE</span>
-      <h1>
-        ¡Que empiece
-        <br />
-        la sorpresa!
-      </h1>
+      <InteriorArt kind="recuperar" className="success-art" />
+      <h1>Tu acceso está listo</h1>
       <p>
         Tu lugar está guardado. Antes de seguir, conservá tu código privado.
       </p>

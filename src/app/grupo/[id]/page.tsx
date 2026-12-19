@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useGroup, type Person } from "@/components/group-context";
 import { Avatar } from "@/components/avatar";
+import { InteriorArt } from "@/components/interior-art";
 import { Icon } from "@/components/icons";
 import {
   api,
@@ -76,38 +77,33 @@ export default function RoomPage() {
         <div>
           <section className="group-details">
             <div>
-              <span className="eyebrow">CUÁNDO NOS ENCONTRAMOS</span>
+              <span className="eyebrow">Fecha</span>
               <p>
                 <DateLabel value={group.eventDate} />
               </p>
             </div>
             <div>
-              <span className="eyebrow">UN REGALO DE HASTA</span>
+              <span className="eyebrow">Presupuesto</span>
               <p>
                 <Money amount={group.budget} currency={group.currency} />
               </p>
             </div>
             {group.rules && (
               <div className="rules-block">
-                <span className="eyebrow">LAS REGLAS DEL JUEGO</span>
+                <span className="eyebrow">Reglas</span>
                 <p className="preserve-lines">{group.rules}</p>
               </div>
             )}
           </section>
           <div className="participants-title">
             <h2>
-              La gente linda{" "}
+              Participantes{" "}
               <span className="count">{group.participants.length}</span>
             </h2>
-            <span>
-              {open
-                ? "La sorpresa se arma entre todos."
-                : "Cada secreto ya tiene destinatario."}
-            </span>
           </div>
           <div className="participants-grid">
-            {group.participants.map((p, i) => (
-              <article className={`participant person-${i % 4}`} key={p.id}>
+            {group.participants.map((p) => (
+              <article className="participant" key={p.id}>
                 <Avatar avatarKey={p.avatarKey} size={115} />
                 <h3>
                   {p.name}
@@ -115,11 +111,9 @@ export default function RoomPage() {
                     <span className="you-label">vos</span>
                   )}
                 </h3>
-                <p>
-                  {p.id === group.ownerParticipantId
-                    ? "Organiza el intercambio"
-                    : "Se suma a la sorpresa"}
-                </p>
+                {p.id === group.ownerParticipantId && (
+                  <p className="organizer-label">Organiza</p>
+                )}
                 {owner && open && p.id !== group.me.id && (
                   <button
                     className="remove-person"
@@ -135,23 +129,20 @@ export default function RoomPage() {
           <Link className="list-prompt" href={`/grupo/${group.id}/deseos`}>
             <Icon name="gift" size={30} />
             <div>
-              <strong>Una pista nunca viene mal.</strong>
-              <span>
-                Completá tu lista de deseos para ayudar a tu amigo invisible.
-              </span>
+              <strong>Mi lista de deseos</strong>
+              <span>Agregar o editar ideas de regalo.</span>
             </div>
             <Icon name="arrow" />
           </Link>
         </div>
         <aside className="room-aside">
+          <InteriorArt
+            kind={open ? "grupos" : "revelacion"}
+            className="room-art"
+          />
           {open ? (
             <section className="invite-card lime">
-              <span className="eyebrow">QUE NO FALTE NADIE</span>
-              <h2>
-                La invitación
-                <br />
-                va por tu cuenta.
-              </h2>
+              <h2>Invitar al grupo</h2>
               <p>Compartí el enlace con quienes se suman al intercambio.</p>
               <CopyText value={inviteUrl} />
               <details>
@@ -173,30 +164,23 @@ export default function RoomPage() {
             </section>
           ) : (
             <section className="invite-card lavender">
-              <span className="eyebrow">EL AZAR YA HIZO LO SUYO</span>
-              <Icon name="gift" size={42} />
-              <h2>
-                Hay un nombre
-                <br />
-                esperándote.
-              </h2>
-              <p>Descubrí a quién le vas a regalar un poquito de alegría.</p>
+              <h2>Tu resultado</h2>
+              <p>Solo vos podés ver a quién te tocó.</p>
               <Link
                 className="button dark full"
                 href={`/grupo/${group.id}/resultado`}
               >
-                Ver mi sorpresa <Icon name="arrow" />
+                Ver a quién me tocó <Icon name="arrow" />
               </Link>
             </section>
           )}
           {owner && open && (
             <section className="organizer-card">
-              <span className="eyebrow">TU RINCÓN DE ORGANIZACIÓN</span>
-              <h3>¿Ya están todos?</h3>
+              <h3>Administrar grupo</h3>
               <p>
                 {group.participants.length < 3
                   ? `Falta${3 - group.participants.length === 1 ? "" : "n"} ${3 - group.participants.length} persona${3 - group.participants.length === 1 ? "" : "s"} para poder sortear.`
-                  : "Con el grupo completo, dejá que el azar reparta las sorpresas."}
+                  : "Confirmá que estén todos antes de sortear."}
               </p>
               <button
                 className="button dark full"
@@ -235,7 +219,7 @@ export default function RoomPage() {
       </div>
       {editing && owner && open && (
         <form className="form-card settings-card" onSubmit={save}>
-          <h2>Los detalles del intercambio</h2>
+          <h2>Editar grupo</h2>
           <GroupFields value={settings} onChange={setSettings} />
           <ErrorMessage message={error} />
           <div className="button-row">
