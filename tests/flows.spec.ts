@@ -56,6 +56,7 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   for (const { width, height } of [
     { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
     { width: 390, height: 844 },
     { width: 320, height: 640 },
   ]) {
@@ -74,7 +75,7 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
     await expect(page.locator("main img")).toHaveCount(16);
     await noOverflow(page);
     await page
-      .locator("img")
+      .locator("main img")
       .evaluateAll((images) =>
         Promise.all(
           images.map((img) =>
@@ -115,6 +116,7 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
       path: `.local/screenshots/inicio-${width}.png`,
       fullPage: true,
       caret: "initial",
+      animations: "disabled",
     });
     if (width === 320) {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -138,6 +140,7 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
       path: `.local/screenshots/crear-${width}.png`,
       fullPage: true,
       caret: "initial",
+      animations: "disabled",
     });
     await page.goto("/");
     await page.getByRole("link", { name: "Tengo una invitación" }).click();
@@ -145,6 +148,61 @@ test("Inicio y formularios adaptables a escritorio, 390 px y 320 px", async ({
     await expect(page.locator(".site-header")).toBeVisible();
     await expect(page.getByLabel("Enlace o código del grupo")).toBeVisible();
     await noOverflow(page);
+    await page
+      .locator("main img")
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((img) =>
+            (img as HTMLImageElement).decode().catch(() => {}),
+          ),
+        ),
+      );
+    await page.screenshot({
+      path: `.local/screenshots/unirse-${width}.png`,
+      fullPage: true,
+      caret: "initial",
+      animations: "disabled",
+    });
+    await page.goto("/unirse?recuperar=1");
+    await expect(
+      page.getByRole("heading", { name: "Recuperar mi acceso", exact: true }),
+    ).toBeVisible();
+    await noOverflow(page);
+    await page
+      .locator("main img")
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((img) =>
+            (img as HTMLImageElement).decode().catch(() => {}),
+          ),
+        ),
+      );
+    await page.screenshot({
+      path: `.local/screenshots/recuperar-${width}.png`,
+      fullPage: true,
+      caret: "initial",
+      animations: "disabled",
+    });
+    await page.goto("/mis-grupos");
+    await expect(
+      page.getByRole("heading", { name: "Todavía no tenés grupos" }),
+    ).toBeVisible();
+    await noOverflow(page);
+    await page
+      .locator("main img")
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((img) =>
+            (img as HTMLImageElement).decode().catch(() => {}),
+          ),
+        ),
+      );
+    await page.screenshot({
+      path: `.local/screenshots/mis-grupos-vacio-${width}.png`,
+      fullPage: true,
+      caret: "initial",
+      animations: "disabled",
+    });
   }
   expect(errors).toEqual([]);
 });
@@ -176,7 +234,7 @@ test("Cuatro identidades, sorteo privado, permisos reales y recuperación", asyn
     await owner.getByRole("radio", { name: "Perrito limón" }).check();
     await owner.getByRole("button", { name: "Crear grupo gratis" }).click();
     await expect(
-      owner.getByRole("heading", { name: "¡Que empiece la sorpresa!" }),
+      owner.getByRole("heading", { name: "Tu acceso está listo" }),
     ).toBeVisible();
     const recoveryCode = (await owner
       .locator(".recovery-box code")
@@ -273,6 +331,47 @@ test("Cuatro identidades, sorteo privado, permisos reales y recuperación", asyn
       ).toBeVisible();
       await noOverflow(pages[i]);
     }
+    await pages[0].getByRole("button", { name: "Editar", exact: true }).click();
+    await pages[0]
+      .getByLabel("Alguna pista más")
+      .fill("Edición de bolsillo, tapa blanda");
+    await pages[0]
+      .getByRole("button", { name: "Guardar idea", exact: true })
+      .click();
+    await expect(
+      pages[0].getByText("Edición de bolsillo, tapa blanda", { exact: true }),
+    ).toBeVisible();
+    await pages[0].getByRole("button", { name: "Agregar una idea" }).click();
+    await pages[0].getByLabel("Nombre de la idea").fill("Idea temporal");
+    await pages[0]
+      .getByRole("button", { name: "Guardar idea", exact: true })
+      .click();
+    await pages[0]
+      .locator(".wish-card")
+      .filter({ hasText: "Idea temporal" })
+      .getByRole("button", { name: "Eliminar", exact: true })
+      .click();
+    await expect(pages[0].getByRole("dialog")).toBeVisible();
+    await pages[0].screenshot({
+      path: ".local/screenshots/interior-dialogo.png",
+      fullPage: true,
+      caret: "initial",
+      animations: "disabled",
+    });
+    await pages[0]
+      .getByRole("button", { name: "Eliminar idea", exact: true })
+      .click();
+    await expect(
+      pages[0].getByRole("heading", { name: "Idea temporal", exact: true }),
+    ).toHaveCount(0);
+    await pages[0].goto(`/grupo/${groupId}/perfil`);
+    await pages[0]
+      .getByRole("radio", { name: "Perrito kiwi", exact: true })
+      .check();
+    await pages[0].getByRole("button", { name: "Guardar mi perfil" }).click();
+    await expect(
+      pages[0].getByText("Tu perfil quedó guardado.", { exact: true }),
+    ).toBeVisible();
     const ownerWish = (
       await database.wish.findMany({ where: { participantId: people[0].id } })
     )[0];
@@ -366,17 +465,41 @@ test("Cuatro identidades, sorteo privado, permisos reales y recuperación", asyn
       expect(impersonation.status()).toBe(400);
     }
     expect(new Set(recipients).size).toBe(4);
-    for (const route of ["", "/deseos", "/perfil", "/resultado"]) {
-      await owner.setViewportSize({ width: 320, height: 900 });
-      await owner.goto(`/grupo/${groupId}${route}`);
-      await expect(owner.getByRole("heading", { level: 1 })).toBeVisible();
-      await noOverflow(owner);
-      if (!route)
+    for (const width of [1440, 768, 390, 320]) {
+      await owner.setViewportSize({ width, height: 1000 });
+      for (const route of ["", "/deseos", "/perfil", "/resultado"]) {
+        await owner.goto(`/grupo/${groupId}${route}`);
+        await expect(owner.getByRole("heading", { level: 1 })).toBeVisible();
+        await noOverflow(owner);
+        await owner
+          .locator("main img")
+          .evaluateAll((images) =>
+            Promise.all(
+              images.map((img) =>
+                (img as HTMLImageElement).decode().catch(() => {}),
+              ),
+            ),
+          );
         await owner.screenshot({
-          path: ".local/screenshots/sala-320.png",
+          path: `.local/screenshots/interior-${route.slice(1) || "sala"}-${width}.png`,
           fullPage: true,
           caret: "initial",
+          animations: "disabled",
         });
+        if (route === "/resultado") {
+          await owner
+            .getByRole("button", { name: "Revelar mi destinatario" })
+            .click();
+          await expect(owner.locator(".recipient-hero h2")).toBeVisible();
+          await noOverflow(owner);
+          await owner.screenshot({
+            path: `.local/screenshots/interior-revelado-${width}.png`,
+            fullPage: true,
+            caret: "initial",
+            animations: "disabled",
+          });
+        }
+      }
     }
     const recoveryContext = await browser.newContext({ baseURL: origin });
     contexts.push(recoveryContext);
