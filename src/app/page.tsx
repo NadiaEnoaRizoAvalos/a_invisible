@@ -1,169 +1,162 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { Avatar } from "@/components/avatar";
 import { Icon } from "@/components/icons";
+import styles from "./home.module.css";
+import background from "../../public/images/hero/fondo-mantel.webp";
+import upperLeft from "../../public/images/hero/rama-superior-izquierda.png";
+import upperRight from "../../public/images/hero/rama-superior-derecha.png";
+import lowerBranch from "../../public/images/hero/rama-inferior.png";
+import rabbit from "../../public/images/hero/conejo-frutilla.png";
+import chick from "../../public/images/hero/pollito-limon.png";
+import bear from "../../public/images/hero/oso-durazno.png";
+import gift from "../../public/images/hero/regalo-lila.png";
+import envelope from "../../public/images/hero/sobre-corazon.png";
+import ribbon from "../../public/images/hero/cinta-rosa.png";
+import strawberries from "../../public/images/hero/frutillas.png";
+import cherries from "../../public/images/hero/cerezas.png";
+import butterfly from "../../public/images/hero/mariposa.png";
+import flowers from "../../public/images/hero/flores.png";
+import sparkles from "../../public/images/hero/destellos-dorados.png";
+
+function Layer({
+  image,
+  className,
+  sizes,
+}: {
+  image: StaticImageData;
+  className: string;
+  sizes: string;
+}) {
+  return (
+    <Image
+      src={image}
+      alt=""
+      aria-hidden="true"
+      className={`${styles.layer} ${className}`}
+      sizes={sizes}
+      loading="eager"
+      draggable={false}
+    />
+  );
+}
 
 export default function Home() {
   return (
-    <main id="contenido">
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="tiny-star">✳</span> REGALAR NOS ACERCA
-          </span>
-          <h1>
-            El regalo perfecto empieza con un{" "}
-            <span className="pink-mark">sorteo.</span>
-            <span className="title-star">✳</span>
+    <main id="contenido" className={styles.scene}>
+      <Image
+        src={background}
+        alt=""
+        aria-hidden="true"
+        fill
+        preload
+        sizes="100vw"
+        className={styles.background}
+      />
+      <Layer
+        image={upperLeft}
+        className={styles.upperLeft}
+        sizes="(max-width: 700px) 46vw, 32vw"
+      />
+      <Layer
+        image={upperRight}
+        className={styles.upperRight}
+        sizes="(max-width: 700px) 46vw, 32vw"
+      />
+      <Layer
+        image={butterfly}
+        className={styles.butterfly}
+        sizes="(max-width: 700px) 10vw, 6vw"
+      />
+      <Layer
+        image={sparkles}
+        className={styles.sparkles}
+        sizes="(max-width: 700px) 9vw, 5vw"
+      />
+      <Layer
+        image={rabbit}
+        className={styles.rabbit}
+        sizes="(max-width: 700px) 45vw, 26vw"
+      />
+      <Layer
+        image={bear}
+        className={styles.bear}
+        sizes="(max-width: 700px) 54vw, 34vw"
+      />
+      <Layer
+        image={ribbon}
+        className={styles.ribbon}
+        sizes="(max-width: 700px) 35vw, 25vw"
+      />
+      <Layer
+        image={gift}
+        className={styles.gift}
+        sizes="(max-width: 700px) 16vw, 10vw"
+      />
+      <Layer
+        image={chick}
+        className={styles.chick}
+        sizes="(max-width: 700px) 28vw, 18vw"
+      />
+      <Layer
+        image={envelope}
+        className={styles.envelope}
+        sizes="(max-width: 700px) 16vw, 11vw"
+      />
+      <Layer
+        image={lowerBranch}
+        className={styles.lowerLeft}
+        sizes="(max-width: 700px) 28vw, 20vw"
+      />
+      <Layer
+        image={lowerBranch}
+        className={styles.lowerRight}
+        sizes="(max-width: 700px) 28vw, 20vw"
+      />
+      <Layer
+        image={strawberries}
+        className={styles.strawberries}
+        sizes="(max-width: 700px) 14vw, 9vw"
+      />
+      <Layer
+        image={flowers}
+        className={styles.flowers}
+        sizes="(max-width: 700px) 14vw, 9vw"
+      />
+
+      <section className={styles.content} aria-label="Amigo invisible">
+        <div className={styles.titleBlock}>
+          <h1 className={styles.title} aria-label="Amigo invisible">
+            <span>Amigo</span>
+            <span>invisible</span>
           </h1>
-          <p>
-            Juntá a tu gente, dejá que el azar haga lo suyo y prepará una
-            sorpresa con mucho cariño.
-          </p>
-          <div className="button-row">
-            <Link className="button dark" href="/crear">
-              Crear mi grupo <Icon name="arrow" />
-            </Link>
-            <Link className="text-link" href="/unirse">
-              Tengo una invitación <span>↗</span>
-            </Link>
-          </div>
-          <div className="hero-footnote">
-            <span className="mini-avatars">
-              <Avatar avatarKey="pera-gatito" size={34} />
-              <Avatar avatarKey="limon-perrito" size={34} />
-              <Avatar avatarKey="ciruela-gatito" size={34} />
-            </span>
-            <span>Gratis. Sin cuentas. Para cualquier ocasión.</span>
-          </div>
+          <Layer
+            image={cherries}
+            className={styles.cherries}
+            sizes="(max-width: 700px) 16vw, 9vw"
+          />
         </div>
-        <div
-          className="hero-art"
-          aria-label="Gatitos y perritos disfrazados de frutas, listos para intercambiar regalos"
-          role="img"
-        >
-          <div className="art-grid" />
-          <span className="art-caption">LA MEJOR PARTE ES LA SORPRESA</span>
-          <div className="sticker sticker-strawberry">
-            <Avatar avatarKey="frutilla-gatito" size={255} priority />
-          </div>
-          <div className="sticker sticker-peach">
-            <Avatar avatarKey="durazno-perrito" size={245} priority />
-          </div>
-          <div className="sticker sticker-lemon">
-            <Avatar avatarKey="limon-perrito" size={200} priority />
-          </div>
-          <span className="art-star star-one">✳</span>
-          <span className="art-star star-two">✧</span>
-          <span className="art-heart">
-            <Icon name="heart" size={31} />
-          </span>
-          <span className="art-tag tag-one">¿quién te tocará?</span>
-          <span className="art-tag tag-two">
-            un secreto muy lindo <Icon name="lock" size={14} />
-          </span>
-          <span className="art-circle">
-            de mí
-            <br />
-            <Icon name="heart" size={19} />
-            <br />
-            para vos
-          </span>
+        <div className={styles.underline} aria-hidden="true" />
+        <div className={styles.actions}>
+          <Link href="/crear" className={styles.createButton}>
+            Crear grupo <Icon name="arrow" size={23} />
+          </Link>
+          <Link href="/unirse" className={styles.invitation}>
+            <svg
+              aria-hidden="true"
+              width="19"
+              height="16"
+              viewBox="0 0 24 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            >
+              <rect x="1" y="1" width="22" height="16" rx="1" />
+              <path d="m2 2 10 8L22 2" />
+            </svg>
+            <span>Tengo una invitación</span>
+          </Link>
         </div>
-      </section>
-      <div className="joy-strip">
-        <div>
-          <Icon name="star" /> Un poquito de misterio <span>·</span> Un montón
-          de cariño <Icon name="star" /> Un regalo pensado para vos{" "}
-          <span>·</span> Un poquito de misterio <Icon name="star" />
-        </div>
-      </div>
-      <section className="how-section wrap" id="como-funciona">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">ASÍ DE FÁCIL</span>
-            <h2>
-              Tres pasos.
-              <br />
-              <span className="muted">Muchas sonrisas.</span>
-            </h2>
-          </div>
-          <p>
-            Para el cumple, la oficina, las fiestas
-            <br className="desktop-only" /> o porque sí. Cualquier excusa es
-            buena.
-          </p>
-        </div>
-        <div className="steps">
-          <article className="step">
-            <span className="step-number">01</span>
-            <span className="step-icon lime">
-              <Icon name="plus" size={29} />
-            </span>
-            <h3>Armá tu grupo</h3>
-            <p>
-              Poné un nombre, elegí tu avatar y definí los detalles del
-              intercambio.
-            </p>
-            <Link href="/crear" className="text-link">
-              Que empiece la idea <Icon name="arrow" size={18} />
-            </Link>
-          </article>
-          <article className="step">
-            <span className="step-number">02</span>
-            <span className="step-icon pink">
-              <Icon name="heart" size={29} />
-            </span>
-            <h3>Sumá a tu gente</h3>
-            <p>
-              Compartí la invitación. Cada persona se une y arma su lista de
-              deseos.
-            </p>
-            <span className="step-note">Con quienes más quieras.</span>
-          </article>
-          <article className="step">
-            <span className="step-number">03</span>
-            <span className="step-icon lavender">
-              <Icon name="gift" size={29} />
-            </span>
-            <h3>Revelá la sorpresa</h3>
-            <p>
-              Hagan el sorteo y descubrí a quién regalarle. Solo vos vas a
-              saberlo.
-            </p>
-            <span className="step-note">El secreto queda entre ustedes.</span>
-          </article>
-        </div>
-      </section>
-      <section className="wish-banner wrap">
-        <div className="wish-art">
-          <Avatar avatarKey="arandano-gatito" size={190} />
-          <span className="little-star">✳</span>
-        </div>
-        <div>
-          <span className="eyebrow">MENOS ADIVINAR, MÁS ACERTAR</span>
-          <h2>
-            Una pista para
-            <br />
-            el regalo perfecto.
-          </h2>
-          <p>
-            Guardá ideas, enlaces y esos pequeños antojos en tu lista de deseos.
-            Tu amigo invisible te lo va a agradecer.
-          </p>
-        </div>
-        <Icon name="heart" size={70} />
-      </section>
-      <section className="last-call wrap">
-        <span className="eyebrow">LA PRÓXIMA SORPRESA LA ARMÁS VOS</span>
-        <h2>
-          ¿Y si regalamos
-          <br />
-          un poco de alegría<span className="berry-text">?</span>
-        </h2>
-        <Link className="button dark" href="/crear">
-          Crear un grupo gratis <Icon name="arrow" />
-        </Link>
-        <span className="call-star">✳</span>
       </section>
     </main>
   );

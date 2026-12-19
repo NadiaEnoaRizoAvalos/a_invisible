@@ -1,0 +1,404 @@
+/* La portada tiene su propio marco; el resto de las rutas conserva su navegación. */
+:global(body):has(.scene) > :global(.site-header),
+:global(body):has(.scene) > :global(.site-footer) {
+  display: none;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  background: #f8edda;
+  color: #452718;
+}
+.background {
+  z-index: -1;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+.layer {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.upperLeft,
+.upperRight {
+  top: -5%;
+  width: min(32vw, 52svh);
+  z-index: 1;
+  animation: foliage 8s ease-in-out infinite;
+}
+.upperLeft {
+  left: -4%;
+  transform-origin: top left;
+}
+.upperRight {
+  right: -4%;
+  transform-origin: top right;
+  animation-delay: -3s;
+  animation-direction: reverse;
+}
+.lowerLeft,
+.lowerRight {
+  bottom: -3%;
+  width: 20%;
+  z-index: 12;
+  transform-origin: bottom center;
+  animation: foliage 9s ease-in-out -2s infinite;
+}
+.lowerLeft {
+  left: -3%;
+}
+.lowerRight {
+  right: -3%;
+  scale: -1 1;
+  animation-delay: -5s;
+}
+.rabbit {
+  width: min(26vw, 44svh);
+  left: 2%;
+  bottom: 6%;
+  z-index: 4;
+  transform-origin: 45% 95%;
+  animation: breathe 5.8s ease-in-out -1s infinite;
+}
+.bear {
+  width: min(34vw, 58svh);
+  right: 0.8%;
+  bottom: 3%;
+  z-index: 6;
+  transform-origin: 50% 100%;
+  animation: breathe 6.4s ease-in-out -3s infinite;
+}
+.chick {
+  width: min(18vw, 30svh);
+  left: 29%;
+  bottom: 1.5%;
+  z-index: 8;
+  transform-origin: 50% 100%;
+  animation: breathe 5.4s ease-in-out -2s infinite;
+}
+.gift {
+  width: min(10vw, 18svh);
+  left: 19%;
+  bottom: 2%;
+  z-index: 8;
+  transform-origin: 50% 95%;
+  animation: giftSway 7s ease-in-out -2.5s infinite;
+}
+.envelope {
+  width: 11%;
+  right: 33%;
+  bottom: 4%;
+  z-index: 10;
+  transform: rotate(-7deg);
+}
+.ribbon {
+  width: 25%;
+  right: 29%;
+  bottom: -2%;
+  z-index: 7;
+  transform: rotate(-6deg);
+}
+.strawberries {
+  width: 9%;
+  left: 14%;
+  bottom: 1%;
+  z-index: 13;
+  transform: rotate(-8deg);
+}
+.flowers {
+  width: 9%;
+  right: 26%;
+  bottom: -0.5%;
+  z-index: 13;
+}
+.butterfly {
+  width: 5.6%;
+  right: 25%;
+  top: 8%;
+  z-index: 3;
+  animation: flutter 8s ease-in-out -1s infinite;
+}
+.sparkles {
+  width: 5%;
+  left: 28%;
+  top: 17%;
+  z-index: 5;
+  animation: glimmer 4.8s ease-in-out -1.5s infinite;
+}
+.content {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  width: 49%;
+  transform: translateX(-50%);
+  z-index: 15;
+  text-align: center;
+}
+.titleBlock {
+  position: relative;
+  display: inline-block;
+}
+.title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: "Cooper Black", "Bookman Old Style", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(76px, min(9.5vw, 16.5svh), 156px);
+  line-height: 0.87;
+  letter-spacing: -0.065em;
+  color: #452718;
+}
+.cherries {
+  width: 21%;
+  right: -7%;
+  top: -1%;
+  z-index: 1;
+  transform-origin: 50% 0;
+  animation: cherrySway 6s ease-in-out -2s infinite;
+}
+.underline {
+  width: 66%;
+  max-width: 440px;
+  height: 19px;
+  margin: 20px auto 16px;
+  border-top: 7px solid #e994a0;
+  border-radius: 50%;
+  transform: rotate(2deg);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.createButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 58px;
+  padding: 13px 32px;
+  border: 1px solid #452718;
+  border-radius: 100px;
+  background: #492a1b;
+  color: #fff7e9;
+  box-shadow: 0 3px 0 #311a0f;
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 800;
+  line-height: 1.3;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+.createButton:hover {
+  background: #603a28;
+  transform: translateY(-2px);
+}
+.createButton:active {
+  transform: translateY(1px);
+}
+.invitation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 4px;
+  color: #492a1b;
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.invitation span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.createButton:focus-visible,
+.invitation:focus-visible {
+  outline: 3px solid #7a482c;
+  outline-offset: 6px;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.005);
+  }
+}
+@keyframes foliage {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.9deg);
+  }
+}
+@keyframes cherrySway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes giftSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1deg);
+  }
+}
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate(8px, -7px) rotate(5deg);
+  }
+}
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 700px) {
+  .scene {
+    min-height: 600px;
+  }
+  .content {
+    top: 17%;
+    width: 84%;
+  }
+  .title {
+    font-size: clamp(54px, 17vw, 90px);
+    line-height: 0.91;
+  }
+  .cherries {
+    width: 21%;
+    right: -5%;
+    top: 1%;
+  }
+  .underline {
+    width: 72%;
+    height: 14px;
+    margin: 17px auto 14px;
+    border-top-width: 5px;
+  }
+  .createButton {
+    min-height: 51px;
+    padding: 12px 25px;
+    font-size: 17px;
+    gap: 19px;
+  }
+  .createButton svg {
+    width: 21px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .invitation {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .invitation svg {
+    width: 16px;
+  }
+  .upperLeft,
+  .upperRight {
+    width: 46%;
+    top: -2%;
+  }
+  .upperLeft {
+    left: -8%;
+  }
+  .upperRight {
+    right: -8%;
+  }
+  .butterfly {
+    width: 10%;
+    top: 8%;
+    right: 25%;
+  }
+  .sparkles {
+    width: 9%;
+    top: 19%;
+    left: 4%;
+  }
+  .rabbit {
+    width: 45%;
+    left: -4%;
+    bottom: 9%;
+  }
+  .bear {
+    width: 54%;
+    right: -5%;
+    bottom: 7%;
+  }
+  .chick {
+    width: 28%;
+    left: 31%;
+    bottom: 2%;
+  }
+  .gift {
+    width: 16%;
+    left: 13%;
+    bottom: 3%;
+  }
+  .lowerLeft,
+  .lowerRight {
+    width: 28%;
+    bottom: -1%;
+  }
+  .ribbon {
+    width: 35%;
+    right: 24%;
+    bottom: -1%;
+  }
+  .strawberries,
+  .flowers {
+    width: 14%;
+  }
+  .envelope {
+    width: 16%;
+    right: 16%;
+    bottom: 1%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    animation: none;
+  }
+  .createButton {
+    transition: none;
+  }
+  .createButton:hover,
+  .createButton:active {
+    transform: none;
+  }
+}
